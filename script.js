@@ -25,7 +25,7 @@ if (menuToggle && siteNav) {
       const heading = target?.querySelector("h1, h2");
       if (heading instanceof HTMLElement) {
         heading.setAttribute("tabindex", "-1");
-        heading.focus({ preventScroll: true });
+        window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
       }
     }
   });
